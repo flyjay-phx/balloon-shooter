@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>풍선 사격장</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg-sky"></div>
+  <div id="bg-tent"></div>
+  <div id="bg-ground"></div>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Crosshair cursor -->
+  <div id="crosshair">
+    <svg viewBox="0 0 46 46">
+      <circle cx="23" cy="23" r="18" fill="none" stroke="#ff3b30" stroke-width="2.5" opacity="0.9"/>
+      <line x1="23" y1="2" x2="23" y2="14" stroke="#ff3b30" stroke-width="2.5"/>
+      <line x1="23" y1="32" x2="23" y2="44" stroke="#ff3b30" stroke-width="2.5"/>
+      <line x1="2" y1="23" x2="14" y2="23" stroke="#ff3b30" stroke-width="2.5"/>
+      <line x1="32" y1="23" x2="44" y2="23" stroke="#ff3b30" stroke-width="2.5"/>
+      <circle cx="23" cy="23" r="2.5" fill="#ff3b30"/>
+    </svg>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-pill" id="hud-score">
+      <div class="hud-label">점수</div>
+      <div class="hud-value" id="score-val">0</div>
+    </div>
+    <div class="hud-pill" id="hud-time">
+      <div class="hud-label">남은 시간</div>
+      <div class="hud-value" id="time-val">30</div>
+    </div>
+    <div class="hud-pill" id="hud-bullets">
+      <div class="hud-label">총알</div>
+      <div class="hud-value" id="bullets-val"></div>
+    </div>
+  </div>
+
+  <button id="reload-btn" hidden>🔄 장전 (Space)</button>
+
+  <!-- Start screen -->
+  <div class="screen" id="start-screen">
+    <div class="panel">
+      <h1>🎯 풍선 사격장</h1>
+      <div class="subtitle">30초 동안 풍선을 터뜨려 경품을 받아보세요!</div>
+
+      <div class="balloon-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#e74c3c;"></div>
+          <span>빨강 10점</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#3498db;"></div>
+          <span>파랑 20점</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#f1c40f; width:20px; height:26px;"></div>
+          <span>금색 50점</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#2c2c2c;"></div>
+          <span>폭탄 -30점</span>
+        </div>
+      </div>
+
+      <table class="prize-table">
+        <thead><tr><th>점수</th><th>경품</th></tr></thead>
+        <tbody>
+          <tr><td>0 ~ 99점</td><td><span class="prize-emoji">🍬</span> 사탕</td></tr>
+          <tr><td>100 ~ 299점</td><td><span class="prize-emoji">🔑</span> 열쇠고리</td></tr>
+          <tr><td>300 ~ 499점</td><td><span class="prize-emoji">🧸</span> 인형</td></tr>
+          <tr><td>500점 이상</td><td><span class="prize-emoji">🐻</span> 대형 곰인형</td></tr>
+        </tbody>
+      </table>
+
+      <button id="start-btn">게임 시작</button>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div class="screen" id="end-screen" hidden>
+    <div class="panel">
+      <h1 id="end-title">게임 종료!</h1>
+
+      <div class="result-grid">
+        <div class="result-stat">
+          <div class="label">최종 점수</div>
+          <div class="value" id="final-score">0</div>
+        </div>
+        <div class="result-stat">
+          <div class="label">터뜨린 풍선</div>
+          <div class="value" id="final-popped">0</div>
+        </div>
+        <div class="result-stat">
+          <div class="label">쏜 횟수</div>
+          <div class="value" id="final-shots">0</div>
+        </div>
+        <div class="result-stat">
+          <div class="label">명중률</div>
+          <div class="value" id="final-accuracy">0%</div>
+        </div>
+      </div>
+
+      <div class="prize-reveal">
+        <span class="prize-icon" id="prize-icon">🍬</span>
+        <span class="prize-name" id="prize-name">사탕</span>
+      </div>
+
+      <div class="best-score">최고 점수: <strong id="best-score-val">0</strong>점</div>
+
+      <button id="retry-btn">다시 하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
